@@ -1,4 +1,4 @@
-package bobobo;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 public class God {
@@ -10,19 +10,6 @@ public class God {
 		int[] threetou = new int[11];
 		int total = 0;
 
-		int[] flam = num(onetou , twotou, threetou );
-
-		//合計計算
-		for (int i = 0; i < 11 ; i++){
-			total += flam[i];
-		}
-
-		System.out.println("合計は"+total+"点です");
-
-	}
-
-
-	public static int[] num(int[]onetou,int[]twotou,int[]threetou){
 		int[] flame = new int[11];
 
 		int i = 1;
@@ -33,85 +20,122 @@ public class God {
 
 
 
-		//入力
-		for (i = 1; i < 11; i++  ){
+		//9フレームまで入力(フレームは10こ用意)
+		label: for (i = 1; i < 11; i++  ){
 
 			System.out.println(i + " フレームスタート");
 
+			//10フレーム
+			if (i == 10){
+				onetou[10] = 0;
+				twotou[10] = 0;
+				//1投目
+				System.out.print("1投目を投げてください→");
+				threetou[1] = scan.nextInt();
+				if (threetou[1] > 10 ){
+					System.out.println("範囲外です。初めからやりなおし");
+					break label;
+				}
+
+
+				//2投目
+
+				System.out.print("2投目を投げてください→");
+				threetou[2] = scan.nextInt();
+				if (threetou[2] > 10 ){
+					System.out.println("範囲外です。初めからやりなおし");
+					break label;
+				}else if (threetou[1] != 10 && threetou[1]+ threetou[2] >= 11 ){
+					System.out.println("10をこえてます。初めからやりなおし。");
+					break label;
+				}
+
+				//3投目
+				if(threetou[1] == 10 || threetou[2] == 10 || threetou[1] + threetou[2] == 10){
+					System.out.print("3投目を投げてください→");
+					threetou[3] = scan.nextInt();
+					//範囲外
+					if (threetou[3] > 10 ){
+						System.out.println("範囲外です。初めからやりなおし");
+						break label;
+					}
+				} else {
+					//3投目
+					threetou[3] = 0;
+				}
+				break;
+			}
+
+
+			//１投目
 			System.out.print("1投目を投げてください→");
 			onetou[i] = scan.nextInt();
 
+			//範囲外
 			if (onetou[i] > 10 ){
-				System.out.println("範囲外です。やりなおし");
-
+				System.out.println("範囲外です。初めからやりなおし");
+				break label;
 			}
 
+
+
+			//ストライクの時
 			if (onetou[i] ==10){
 				System.out.println("ストライク");
 				twotou[i] = 0;
-				if(i == 10){
-					System.out.print("2投目を投げてください→");
-					twotou[10] = scan.nextInt();
-					if (twotou[i] > 10 ){
-						System.out.println("範囲外です。やりなおし");
-						continue;
-
-					}
-					if (onetou[i] + twotou[i] == 10 ){
-						System.out.println("10をこえてます。やりなおし。");
-
-					}
-
-					System.out.print("3投目を投げてください→");
-					threetou[10] = scan.nextInt();
-					if (threetou[10] > 10 ){
-						System.out.println("範囲外です。やりなおし");
-
-					}
-				}
-			}else{
+				//ストライクでない時
+			} else {
 				System.out.print("2投目を投げてください→");
 				twotou[i] = scan.nextInt();
+
+				if (twotou[i] > 10 ){
+					System.out.println("範囲外です。初めからやりなおし");
+					break label;
+				}
+
+				if (onetou[i] + twotou[i] >= 11 ){
+					System.out.println("10をこえてます。初めからやりなおし。");
+					break label;
+				}
 			}
-
-
-
 		}
-		//三投目
-		System.out.print("3投目を投げてください→");
-		threetou[10] = scan.nextInt();
-		if (threetou[10] > 10 ){
-			System.out.println("範囲外です。やりなおし");
-		}
+
+
 
 		//１フレームごと計算
 		for(j = 1;  j < 10 ; j++){
 			i = 1;
 			i++;
 			flame[j] = onetou[i] + twotou[i];
-			if(onetou[i] == 10 || twotou[i] == 10){
 
+			//ストライクの場合
+			if(onetou[i] == 10 || twotou[i] == 10){
 				flame[j] = 10 + onetou[i + 1] +twotou[i + 1];
 
+				//ダブルの時
 				if(onetou[i + 1] == 10){
-
 					flame[j] = 10 + 10 +onetou[i + 2];
 
+					//ターキーの時
 					if(onetou[i + 2] == 10){
-
 						flame[j] = 30;
 					}
+
+				}else if (onetou[i] + twotou[i] == 10){
+					flame[j] = 10 +onetou[i + 1];
 				}
-
-			}else if (onetou[i] + twotou[i] == 10){
-
-				flame[j] = 10 +onetou[i + 1];
 			}
 
 			flame[10] = onetou[10] + twotou[10] + threetou[10];
 		}
-		return flame ;
+
+
+		//合計計算
+		for (i = 1 ; i < 11 ; i++){
+			total += flame[i];
+		}
+
+		System.out.println("合計は" + total + "点です");
 
 	}
-
 }
