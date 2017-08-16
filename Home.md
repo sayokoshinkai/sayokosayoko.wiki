@@ -1,4 +1,3 @@
-
 import java.util.InputMismatchException;
 import java.util.Scanner;
 public class God {
@@ -25,7 +24,7 @@ public class God {
 
 			System.out.println(i + " フレームスタート");
 
-			//10フレーム
+			//特例の10フレーム
 			if (i == 10){
 				onetou[10] = 0;
 				twotou[10] = 0;
@@ -50,7 +49,7 @@ public class God {
 					break label;
 				}
 
-				//3投目
+				//ストライク・スペアの場合の3投目
 				if(threetou[1] == 10 || threetou[2] == 10 || threetou[1] + threetou[2] == 10){
 					System.out.print("3投目を投げてください→");
 					threetou[3] = scan.nextInt();
@@ -77,8 +76,6 @@ public class God {
 				break label;
 			}
 
-
-
 			//ストライクの時
 			if (onetou[i] ==10){
 				System.out.println("ストライク");
@@ -100,32 +97,50 @@ public class God {
 			}
 		}
 
-
-
-		//１フレームごと計算
+		//１フレームごと計算(9フレームまで)
 		for(j = 1;  j < 10 ; j++){
+
+			//iは得点配列のインデント
 			i = 1;
 			i++;
+
+			//1投目と2投目を足す
 			flame[j] = onetou[i] + twotou[i];
 
 			//ストライクの場合
 			if(onetou[i] == 10 || twotou[i] == 10){
-				flame[j] = 10 + onetou[i + 1] +twotou[i + 1];
+
+				if (i == 9 ){
+					flame[j] = 10 + threetou[1] +threetou[2];
+				}else if ( i == 8){
+					flame[j] = 10 + threetou[1];
+			}else{
+					flame[j] = 10 + onetou[i + 1] +twotou[i + 1];
+				}
 
 				//ダブルの時
 				if(onetou[i + 1] == 10){
-					flame[j] = 10 + 10 +onetou[i + 2];
+					if (i == 9 ){
+						flame[j] = 20;
+					}else if(i == 8){
+						flame[j] = 10 + 10 + threetou[1];
+					}else{
+						flame[j] = 10 + 10 +onetou[i + 2];
+					}
 
 					//ターキーの時
 					if(onetou[i + 2] == 10){
 						flame[j] = 30;
 					}
-
+					//スペアの場合
 				}else if (onetou[i] + twotou[i] == 10){
+					if (i == 9){
+						flame[j] = 10 + threetou[1];
+					}
 					flame[j] = 10 +onetou[i + 1];
 				}
 			}
-
+			//特例の10フレーム
 			flame[10] = onetou[10] + twotou[10] + threetou[10];
 		}
 
@@ -134,6 +149,7 @@ public class God {
 		for (i = 1 ; i < 11 ; i++){
 			total += flame[i];
 		}
+
 
 		System.out.println("合計は" + total + "点です");
 
