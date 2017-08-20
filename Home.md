@@ -1,157 +1,225 @@
-import java.util.InputMismatchException;
-import java.util.Scanner;
 public class God {
 
 	public static void main(String[] args) {
 		//変数宣言
-		int[] onetou = new int[11];
-		int[] twotou = new int[11];
-		int[] threetou = new int[11];
+		int[] onetou = new int[10];
+		int[] twotou = new int[10];
+		int[] threetou = new int[3];
 		int total = 0;
 
-		int[] flame = new int[11];
+		int[] flame = new int[10];
 
+		//フレームカウント用
 		int i = 1;
 		int j = 1;
 
 		//キーボード準備
 		Scanner scan = new Scanner (System.in);
+		String str;
 
 
 
 		//9フレームまで入力(フレームは10こ用意)
-		label: for (i = 1; i < 11; i++  ){
+		for (i = 0; i < 10; i++  ){
 
-			System.out.println(i + " フレームスタート");
+			if (i != 9){
 
-			//特例の10フレーム
-			if (i == 10){
-				onetou[10] = 0;
-				twotou[10] = 0;
-				//1投目
-				System.out.print("1投目を投げてください→");
-				threetou[1] = scan.nextInt();
-				if (threetou[1] > 10 ){
-					System.out.println("範囲外です。初めからやりなおし");
-					break label;
+				//通常のフレームスタート　１投目
+				while (true) {
+
+					//点数入力
+					System.out.print("1投目を投げてください→");
+					str = scan.nextLine();
+
+					//空文字の場合、エラーメッセージを出す
+					if(str.equals(" ")){
+						System.out.println("何も入力されていません。再度、数字を入力してください。");
+						continue;
+					}
 				}
 
+				//string型からint型へ変換
+				onetou[i] = Integer.parseInt(str);
+
+				//範囲外の数字が入力。再度正しい数字を入力するよう促す
+				if(onetou[1] > 10){
+					System.out.println("→範囲外の数字が入力されました。再度、数字を入力してください。");
+
+				}
 
 				//2投目
+				while (true) {
 
-				System.out.print("2投目を投げてください→");
-				threetou[2] = scan.nextInt();
-				if (threetou[2] > 10 ){
-					System.out.println("範囲外です。初めからやりなおし");
-					break label;
-				}else if (threetou[1] != 10 && threetou[1]+ threetou[2] >= 11 ){
-					System.out.println("10をこえてます。初めからやりなおし。");
-					break label;
+					//点数入力
+					System.out.print("2投目を投げてください→");
+					str = scan.nextLine();
+
+					//空文字の場合、エラーメッセージを出す
+					if(str.equals(" ")){
+						System.out.println("何も入力されていません。再度、数字を入力してください。");
+						continue;
+					}
+				}
+				//文字列が入力された場合の例外処理
+				//string型からint型へ変換
+				twotou[i] = Integer.parseInt(str);
+
+				//範囲外の数字が入力。再度正しい数字を入力するよう促す
+				if(threetou[2] > 10){
+					System.out.println("→範囲外の数字が入力されました。数字を入力してください。");
+					continue;
 				}
 
-				//ストライク・スペアの場合の3投目
-				if(threetou[1] == 10 || threetou[2] == 10 || threetou[1] + threetou[2] == 10){
+				if (threetou[1] != 10 && threetou[1]+ threetou[2] >= 11 ){
+					System.out.println("10をこえてます。やりなおし。");
+				}
+
+			}
+
+
+
+			if (i == 9){
+				while (true) {
+
+					//点数入力
+					System.out.print("1投目を投げてください→");
+					str = scan.nextLine();
+
+					//空文字の場合、エラーメッセージを出す
+					if(str.equals(" ")){
+						System.out.println("何も入力されていません。再度、数字を入力してください。");
+						continue;
+					}
+
+					//文字列が入力された場合の例外処理
+					//string型からint型へ変換
+					threetou[0] = Integer.parseInt(str);
+
+					//範囲外の数字が入力。再度正しい数字を入力するよう促す
+					if(threetou[0] > 10){
+						System.out.println("→範囲外の数字が入力されました。再度、数字を入力してください。");
+						continue;
+					}
+
+					//2投目
+					System.out.println("2投目");
+					str = scan.nextLine();
+
+					//空文字の場合、エラーメッセージを出す
+					if(str.equals(" ")){
+						System.out.println("何も入力されていません。再度、数字を入力してください。");
+						continue;
+					}
+
+					//string型からint型へ変換
+					threetou[1] = Integer.parseInt(str);
+
+					//範囲外の数字が入力。再度正しい数字を入力するよう促す
+					if(threetou[1] > 10){
+						System.out.println("→範囲外の数字が入力されました。数字を入力してください。");
+						continue;
+					}
+
+					if (threetou[i] != 10 && threetou[i]+ threetou[i] >= 11 ){
+						System.out.println("10をこえてます。やりなおし。");
+					}
+				}
+			}
+
+			if (i == 9 ||threetou[1] == 10 || threetou[2] == 10 || threetou[1] + threetou[2] == 10){
+
+				while(true){
 					System.out.print("3投目を投げてください→");
-					threetou[3] = scan.nextInt();
-					//範囲外
-					if (threetou[3] > 10 ){
-						System.out.println("範囲外です。初めからやりなおし");
-						break label;
+					str = scan.nextLine();
+
+					//空文字の場合、エラーメッセージを出す
+					if(str.equals(" ")){
+						System.out.println("何も入力されていません。再度、数字を入力してください。");
+						continue;
 					}
-				} else {
-					//3投目
-					threetou[3] = 0;
-				}
-				break;
-			}
+					//文字列が入力された場合の例外処理
+					try{
+						//string型からint型へ変換
+						threetou[2] = Integer.parseInt(str);
 
+						//範囲外の数字が入力。再度正しい数字を入力するよう促す
+						if(threetou[2] > 10){
+							System.out.println("→範囲外の数字が入力されました。数字を入力してください。");
+							continue;
+						}
 
-			//１投目
-			System.out.print("1投目を投げてください→");
-			onetou[i] = scan.nextInt();
+						if (threetou[0] != 10 && threetou[0]+ threetou[1] >= 11 ){
+							System.out.println("10をこえてます。やりなおし。");
+						}
 
-			//範囲外
-			if (onetou[i] > 10 ){
-				System.out.println("範囲外です。初めからやりなおし");
-				break label;
-			}
-
-			//ストライクの時
-			if (onetou[i] ==10){
-				System.out.println("ストライク");
-				twotou[i] = 0;
-				//ストライクでない時
-			} else {
-				System.out.print("2投目を投げてください→");
-				twotou[i] = scan.nextInt();
-
-				if (twotou[i] > 10 ){
-					System.out.println("範囲外です。初めからやりなおし");
-					break label;
-				}
-
-				if (onetou[i] + twotou[i] >= 11 ){
-					System.out.println("10をこえてます。初めからやりなおし。");
-					break label;
-				}
-			}
-		}
-
-		//１フレームごと計算(9フレームまで)
-		for(j = 1;  j < 10 ; j++){
-
-			//iは得点配列のインデント
-			i = 1;
-			i++;
-
-			//1投目と2投目を足す
-			flame[j] = onetou[i] + twotou[i];
-
-			//ストライクの場合
-			if(onetou[i] == 10 || twotou[i] == 10){
-
-				if (i == 9 ){
-					flame[j] = 10 + threetou[1] +threetou[2];
-				}else if ( i == 8){
-					flame[j] = 10 + threetou[1];
-			}else{
-					flame[j] = 10 + onetou[i + 1] +twotou[i + 1];
-				}
-
-				//ダブルの時
-				if(onetou[i + 1] == 10){
-					if (i == 9 ){
-						flame[j] = 20;
-					}else if(i == 8){
-						flame[j] = 10 + 10 + threetou[1];
-					}else{
-						flame[j] = 10 + 10 +onetou[i + 2];
+					} catch(NumberFormatException e){
+						System.out.println("文字列が入力されました。再度、0から100までの数字を入力してください。");
+						continue;
 					}
 
-					//ターキーの時
-					if(onetou[i + 2] == 10){
-						flame[j] = 30;
-					}
-					//スペアの場合
-				}else if (onetou[i] + twotou[i] == 10){
-					if (i == 9){
+				}
+
+			}
+
+			//１フレームごと計算(9フレームまで)
+			for(j = 0;  j < 8 ; j++){
+
+				//iは得点配列のインデント
+				i = 0;
+				i++;
+
+				//1投目と2投目を足す
+				flame[j] = onetou[i] + twotou[i];
+
+				//ストライクの場合
+				if(onetou[i] == 10 || twotou[i] == 10){
+
+					if (i == 8 ){
+						flame[j] = 10 + threetou[1] +threetou[2];
+					}else if ( i == 7){
 						flame[j] = 10 + threetou[1];
+					}else{
+						flame[j] = 10 + onetou[i + 1] +twotou[i + 1];
 					}
-					flame[j] = 10 +onetou[i + 1];
+
+					//ダブルの時
+					if(onetou[i + 1] == 10){
+						if (i == 8 ){
+							flame[j] = 20;
+						}else if(i == 7){
+							flame[j] = 10 + 10 + threetou[1];
+						}else{
+							flame[j] = 10 + 10 +onetou[i + 2];
+						}
+
+						//ターキーの時
+						if(onetou[i + 2] == 10){
+							flame[j] = 30;
+						}
+
+
+						//スペアの場合
+					}else if (onetou[i] + twotou[i] == 10){
+						if (i == 9){
+							flame[j] = 10 + threetou[0];
+						}else{
+							flame[j] = 10 +onetou[i + 1];
+						}
+					}
+
 				}
+
+				//特例の10フレーム計算
+				flame[10] = threetou[0] + threetou[1] + threetou[3];
+
+				//合計計算
+				for (i = 0 ; i < 10 ; i++){
+					total += flame[i];
+				}
+
+				System.out.println("合計は" + total + "点です");
+
 			}
-			//特例の10フレーム
-			flame[10] = onetou[10] + twotou[10] + threetou[10];
 		}
-
-
-		//合計計算
-		for (i = 1 ; i < 11 ; i++){
-			total += flame[i];
-		}
-
-
-		System.out.println("合計は" + total + "点です");
-
 	}
 }
